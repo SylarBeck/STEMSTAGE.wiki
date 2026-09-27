@@ -2,13 +2,14 @@
 
 ## Your first song
 
-1. Start STEMSTAGE and pick or create a **profile** (name, colour, optional PIN). *Guest* plays without saving.
-2. The built-in demo song **Neon Overdrive** is ready straight away. Open **Play → Solo**, pick it, choose an instrument and difficulty, and press **Play**.
-3. To add your own music, open **Import**:
-   - **Audio files:** drop MP3, WAV, FLAC, OGG or M4A files, or a whole folder.
-   - **YouTube:** search, or paste a video or playlist link (uses yt-dlp).
+1.  Start STEMSTAGE and pick or create a **profile** (name, colour, optional PIN). *Guest* plays without saving.
+2.  The built-in demo song **Neon Overdrive** is ready straight away. Open **Play → Solo**, pick it, choose an instrument and difficulty, and press **Play**.
+3.  To add your own music, open **Import**:
 
-   Importing splits the song into stems (with the AI splitter: 1–3 minutes on an NVIDIA GPU), transcribes the notes and builds four difficulties. Title, artist, album and cover art are looked up automatically (MusicBrainz, iTunes).
+    *   **Audio files:** drop MP3, WAV, FLAC, OGG or M4A files, or a whole folder.
+    *   **YouTube:** search, or paste a video or playlist link (uses yt-dlp).
+
+    Importing splits the song into stems (with the AI splitter: 1–3 minutes on an NVIDIA GPU), transcribes the notes and builds four difficulties. Title, artist, album and cover art are looked up automatically (MusicBrainz, iTunes).
 
 ## Instruments
 

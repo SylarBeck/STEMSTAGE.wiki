@@ -6,22 +6,24 @@ STEMSTAGE is a desktop app for **Windows 10/11** and **Linux** (x86-64). Every r
 
 The app runs a small local game server with Node.js. Install **Node.js 20 or newer**:
 
-- Windows: the LTS installer from <https://nodejs.org>
-- Ubuntu / Debian: `sudo apt install nodejs` (22.04 ships Node 12; use [NodeSource](https://github.com/nodesource/distributions) or `nvm` to get 20+)
-- Fedora: `sudo dnf install nodejs`
+*   Windows: the LTS installer from <https://nodejs.org>
+*   Ubuntu / Debian: `sudo apt install nodejs` (22.04 ships Node 12; use [NodeSource](https://github.com/nodesource/distributions) or `nvm` to get 20+)
+*   Fedora: `sudo dnf install nodejs`
 
 ## 2. The app
 
 ### Windows
+
 Download `STEMSTAGE_x.y.z_x64-setup.exe` and run it. It installs for your user, so no admin rights are needed. Start **STEMSTAGE** from the Start menu. The app updates itself when a new release comes out (Settings → Updates).
 
 ### Linux
+
 Pick one:
 
 | Package | For | Install |
 |---|---|---|
 | `STEMSTAGE_x.y.z_amd64.AppImage` | any distro | `chmod +x STEMSTAGE_*.AppImage && ./STEMSTAGE_*.AppImage`, updates itself |
-| `STEMSTAGE_x.y.z_amd64.deb` | Ubuntu, Debian, Mint, Pop!_OS | `sudo apt install ./STEMSTAGE_*.deb` |
+| `STEMSTAGE_x.y.z_amd64.deb` | Ubuntu, Debian, Mint, Pop!\_OS | `sudo apt install ./STEMSTAGE_*.deb` |
 | `STEMSTAGE-x.y.z-1.x86_64.rpm` | Fedora, openSUSE | `sudo dnf install ./STEMSTAGE-*.rpm` |
 
 The Linux app uses WebKitGTK and GStreamer for audio. The .deb and .rpm pull them in, and the AppImage bundles them.
@@ -40,6 +42,7 @@ You need a copy of the source (`git clone https://github.com/SylarBeck/STEMSTAGE
 It installs the CUDA build of PyTorch when an NVIDIA GPU is present, otherwise the CPU build. It's about 3–5 GB including the model weights. After that the desktop app starts the splitter and the bridge by itself.
 
 ### Linux: DualSense permissions
+
 pydualsense talks to the controller over `hidraw`. Install hidapi and give your user access (once):
 
 ```bash

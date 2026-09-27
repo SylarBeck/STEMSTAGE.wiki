@@ -10,10 +10,10 @@ Nothing to set up for players: log in with Discord and your status follows what 
 
 ## Log in with Discord
 
-1. Sign in to your STEMSTAGE profile and open **Career**.
-2. Press **Link Discord** → **Continue**. Discord's login page opens in the game window.
-3. Sign in if needed and press **Authorize**. STEMSTAGE only asks for the `identify` permission: your username and avatar, not your email, servers or messages.
-4. You're back on your Career page with Discord linked.
+1.  Sign in to your STEMSTAGE profile and open **Career**.
+2.  Press **Link Discord** → **Continue**. Discord's login page opens in the game window.
+3.  Sign in if needed and press **Authorize**. STEMSTAGE only asks for the `identify` permission: your username and avatar, not your email, servers or messages.
+4.  You're back on your Career page with Discord linked.
 
 Discord's answer is used once to read your profile and isn't stored. The link (your Discord user ID, username, display name and avatar ID) is saved with your STEMSTAGE profile in `Documents/STEMSTAGE/data/profiles.json`. **Unlink Discord** on the same page removes it.
 
@@ -21,9 +21,9 @@ Discord's answer is used once to read your profile and isn't stored. The link (y
 
 When the Discord desktop app is running on the same PC, STEMSTAGE updates your status automatically. Friends see:
 
-- **In a song:** "Hotel California — Eagles", "Guitar · Expert", time left, the album cover, and a *Get STEMSTAGE* button
-- **Band:** the band size (for example "3 of 4")
-- **Paused**, **practicing**, **watching a replay**, **results** ("12,345 points · 5★") and **in the menus**
+*   **In a song:** "Hotel California — Eagles", "Guitar · Expert", time left, the album cover, and a *Get STEMSTAGE* button
+*   **Band:** the band size (for example "3 of 4")
+*   **Paused**, **practicing**, **watching a replay**, **results** ("12,345 points · 5★") and **in the menus**
 
 Turn it off with **Settings → Discord → Show what I play on Discord**. *Test Discord status* checks that the Discord app answers. The browser version of Discord can't show game status, and Discord's own setting *Activity Privacy → Share your detected activities* has to be on.
 
@@ -35,11 +35,12 @@ Discord doesn't let other apps read your status directly. STEMSTAGE uses **[Lany
 
 Login and Rich Presence use one Discord application owned by the project. Its **Application ID is public** (it's in every OAuth URL), and no client secret is used anywhere:
 
-- Login is the OAuth2 **implicit grant** (`response_type=token`, scope `identify`). The redirect goes to `<game origin>/discord/callback`, and the game server calls `GET /users/@me` once with the token (`server/discord.js`, `POST /api/discord/me`).
-- Rich Presence goes through the Discord app's local IPC socket (`discord-ipc-N`) with the same ID.
+*   Login is the OAuth2 **implicit grant** (`response_type=token`, scope `identify`). The redirect goes to `<game origin>/discord/callback`, and the game server calls `GET /users/@me` once with the token (`server/discord.js`, `POST /api/discord/me`).
+*   Rich Presence goes through the Discord app's local IPC socket (`discord-ipc-N`) with the same ID.
 
 Setting up the application (maintainers, once):
-1. <https://discord.com/developers/applications> → **New Application** → name it **STEMSTAGE** (Discord shows this name: "Playing STEMSTAGE").
-2. **OAuth2 → Redirects**, add: `http://127.0.0.1:5173/discord/callback`, `http://localhost:5173/discord/callback`, `http://localhost:5174/discord/callback`
-3. **Rich Presence → Art Assets:** upload `brand/icon-1024.png` with the key **`stemstage`**.
-4. The **Application ID** is `DISCORD_APP_ID` in `src/net/discord.js` (STEMSTAGE's is `1553872601603117127`). Forks build with `VITE_DISCORD_CLIENT_ID=<id>`, and the `discordClientId` setting overrides it.
+
+1.  <https://discord.com/developers/applications> → **New Application** → name it **STEMSTAGE** (Discord shows this name: "Playing STEMSTAGE").
+2.  **OAuth2 → Redirects**, add: `http://127.0.0.1:5173/discord/callback`, `http://localhost:5173/discord/callback`, `http://localhost:5174/discord/callback`
+3.  **Rich Presence → Art Assets:** upload `brand/icon-1024.png` with the key **`stemstage`**.
+4.  The **Application ID** is `DISCORD_APP_ID` in `src/net/discord.js` (STEMSTAGE's is `1553872601603117127`). Forks build with `VITE_DISCORD_CLIENT_ID=<id>`, and the `discordClientId` setting overrides it.
