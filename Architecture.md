@@ -53,10 +53,10 @@ Every API answers only to requests from the local machine (`isLocal`).
 
 ## A song's life
 
-1. **Import** (`pipeline.js`): decode → split (AI server or the in-browser DSP fallback in `splitter.js`/`worker.js`) → transcribe → `charter.js` builds four difficulties and overdrive phrases → saved as `songs/<Artist - Title [id]>/` (WAV stems + `song.json`).
-2. **Lyrics**: Whisper on the vocal stem → `checkLyrics()` cross-checks with LRCLIB ([Lyrics Cross-Check](Lyrics-Cross-Check)) → `song.lyrics`.
-3. **Play** (`session.js`): one `Player` per band member (`VocalPlayer` for singing, `RealPlayer` for real instruments), a `Highway` each, the stems mixed by `engine.js` (a part drops out of the mix while you miss).
-4. **Results**: scores and replays go to the data folder, and XP and achievements to the profile.
+1.  **Import** (`pipeline.js`): decode → split (AI server or the in-browser DSP fallback in `splitter.js`/`worker.js`) → transcribe → `charter.js` builds four difficulties and overdrive phrases → saved as `songs/<Artist - Title [id]>/` (WAV stems + `song.json`).
+2.  **Lyrics**: Whisper on the vocal stem → `checkLyrics()` cross-checks with LRCLIB ([Lyrics Cross-Check](Lyrics-Cross-Check)) → `song.lyrics`.
+3.  **Play** (`session.js`): one `Player` per band member (`VocalPlayer` for singing, `RealPlayer` for real instruments), a `Highway` each, the stems mixed by `engine.js` (a part drops out of the mix while you miss).
+4.  **Results**: scores and replays go to the data folder, and XP and achievements to the profile.
 
 ## song.json (excerpt)
 
