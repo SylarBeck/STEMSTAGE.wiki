@@ -4,9 +4,9 @@
 
 Choose **🎤 Sing** on the vocals part (or Settings → Singing → Vocals: *mic*). Pick your microphone under **Settings → Singing → Microphone** and try **Test microphone**.
 
-*   The karaoke track shows the melody as bars and your voice as an arrow. Scoring is octave-free, and each phrase is rated from Messy to Awesome.
-*   **Guide vocals** keeps the original singer in the mix. Off, it's karaoke.
-*   In a band, one player sings on the mic and other vocalists use buttons.
+- The karaoke track shows the melody as bars and your voice as an arrow. Scoring is octave-free, and each phrase is rated from Messy to Awesome.
+- **Guide vocals** keeps the original singer in the mix. Off, it's karaoke.
+- In a band, one player sings on the mic and other vocalists use buttons.
 
 If the game can't use the microphone, see [Troubleshooting → Microphone](Troubleshooting#microphone).
 
@@ -18,12 +18,12 @@ With the AI splitter installed, [faster-whisper](https://github.com/SYSTRAN/fast
 
 Whisper hears *when* each word is sung very well, but often mishears *what* is sung. After Whisper runs, STEMSTAGE looks the song up in the [LRCLIB](https://lrclib.net) lyrics database (free, no account) and cross-checks the two:
 
-*   **Misheard words are replaced** with the real lyrics, keeping Whisper's timing.
-*   **Words Whisper missed are added**, timed inside their line.
-*   **Words Whisper imagined** (breaths, backing vocals, echoes) are removed.
-*   Line breaks follow the real lyrics.
-*   If the database's clock is offset from your copy (a longer intro, for example), the offset is found automatically.
-*   If the lyrics found online don't match your recording (wrong song, live version, other language), the AI lyrics are kept as they are.
+- **Misheard words are replaced** with the real lyrics, keeping Whisper's timing.
+- **Words Whisper missed are added**, timed inside their line.
+- **Words Whisper imagined** (breaths, backing vocals, echoes) are removed.
+- Line breaks follow the real lyrics.
+- If the database's clock is offset from your copy (a longer intro, for example), the offset is found automatically.
+- If the lyrics found online don't match your recording (wrong song, live version, other language), the AI lyrics are kept as they are.
 
 On a test with four songs, Seven Nation Army's "Message coming from my eye" became "And a message coming from my eyes", and Whenever, Wherever had 60 misheard words fixed.
 

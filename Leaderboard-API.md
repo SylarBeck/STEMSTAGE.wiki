@@ -2,7 +2,9 @@
 
 The world leaderboard (on <https://stemstage.varconstint.com/leaderboard/> and in the game under **Leaderboards → World**) is a public API:
 
-    https://api.stemstage.varconstint.com/v1/
+```
+https://api.stemstage.varconstint.com/v1/
+```
 
 Every `GET` returns JSON with CORS (`Access-Control-Allow-Origin: *`), so any web page can call it. For pages that prefer script tags, add `?callback=myFunction` for **JSONP**: the answer is `myFunction({...});`. Callback names may use letters, digits, `_`, `$` and dots.
 
@@ -25,7 +27,7 @@ Every `GET` returns JSON with CORS (`Access-Control-Allow-Origin: *`), so any we
 
 `instrument` is one of `guitar bass drums keys vocals`, and `difficulty` one of `easy medium hard expert`. Dates are Unix seconds. `avatar` is the player's linked Discord avatar URL, or `null`.
 
-**Song keys:** a song's board is shared by everyone who imported it, matched by artist and title with case, accents, punctuation, "(Remastered)", "\[Live]" and "feat. …" ignored. The key is the first 16 hex digits of `sha256(normalised artist + "|" + normalised title)`, the same in the game (`src/net/leaderboard.js`) and the API (`cloud/src/index.js`).
+**Song keys:** a song's board is shared by everyone who imported it, matched by artist and title with case, accents, punctuation, "(Remastered)", "[Live]" and "feat. …" ignored. The key is the first 16 hex digits of `sha256(normalised artist + "|" + normalised title)`, the same in the game (`src/net/leaderboard.js`) and the API (`cloud/src/index.js`).
 
 ## Submitting (the game does this)
 
@@ -42,10 +44,10 @@ Every `GET` returns JSON with CORS (`Access-Control-Allow-Origin: *`), so any we
 
 → `{ ok, songKey, personalBest, rank, newTop }`
 
-*   A profile's `id` and `secret` are made on its first run and kept in `profiles.json`. The first run registers the secret, and later runs with the same id must match it (**403** otherwise), so nobody can post under your name.
-*   Only your best run per chart stays on the board. Every run is kept in history.
-*   Impossible values are refused (**400**), and each address can send 40 runs per 10 minutes (**429**).
-*   The game sends runs of signed-in profiles only. It never sends practice, replays, assisted or failed runs, and Settings → World leaderboard turns it off.
+- A profile's `id` and `secret` are made on its first run and kept in `profiles.json`. The first run registers the secret, and later runs with the same id must match it (**403** otherwise), so nobody can post under your name.
+- Only your best run per chart stays on the board. Every run is kept in history.
+- Impossible values are refused (**400**), and each address can send 40 runs per 10 minutes (**429**).
+- The game sends runs of signed-in profiles only. It never sends practice, replays, assisted or failed runs, and Settings → World leaderboard turns it off.
 
 ## Profiles (the game does this)
 

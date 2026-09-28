@@ -19,16 +19,14 @@ Every device uses a profile. There are presets, and you can make your own named 
 
 The DualSense is driven by the **controller bridge** (`server/controller_bridge.py`, port 8766), which the desktop app starts. Needs the Python environment from [Installation](Installation#3-ai-splitter-and-dualsense-bridge-recommended).
 
-*   **Adaptive triggers:** frets click like a real switch, sustains buzz, overdrive rumbles. Strength: Settings → Controllers → *Adaptive trigger strength*.
-*   **Haptics:** hits, misses and overdrive. *Haptic strength* sets how strong.
-*   **Lightbar:** follows your multiplier and overdrive. Player LEDs show your band slot.
+- **Adaptive triggers:** frets click like a real switch, sustains buzz, overdrive rumbles. Strength: Settings → Controllers → *Adaptive trigger strength*.
+- **Haptics:** hits, misses and overdrive. *Haptic strength* sets how strong.
+- **Lightbar:** follows your multiplier and overdrive. Player LEDs show your band slot.
 
 ### Input lag (fixed in 1.4.0)
-
 Before 1.4.0, a Bluetooth DualSense could lag by 30–120 ms. pydualsense read one input report and then wrote one output report in lockstep, and a Bluetooth write takes longer than the gap between input reports, so reports queued up in the HID buffer. The bridge now reads on its own thread and writes from a second thread, only when the output changes. Button presses are also time-stamped when the bridge reads them, not when the game's render thread gets to them. Measured on a Bluetooth DualSense: median lag went from 34 ms to under 1 ms, and the worst case from 124 ms to 13 ms. See [Controller Bridge Protocol](Controller-Bridge-Protocol).
 
 > If you run the bridge yourself (`npm run bridge` / `server/start-bridge.sh`), restart it after updating so the new version is used.
 
 ### DualSense not detected?
-
 Turn it on (or plug it in). Then close Steam or DS4Windows, or turn off their PlayStation controller support, because they can take the controller over. **Settings → Controllers → Test controller bridge** shows what the bridge sees. On Linux, check the udev rule in [Installation](Installation#linux-dualsense-permissions).

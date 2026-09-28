@@ -11,10 +11,10 @@
 
 ## Cutting a release
 
-1.  Bump the version in **`package.json`**, **`src-tauri/tauri.conf.json`** and **`src-tauri/Cargo.toml`**, then run `cargo check` in `src-tauri` so `Cargo.lock` follows.
-2.  Commit, and wait for **Build** to be green on `main`.
-3.  Tag and push: `git tag v1.4.0 && git push origin v1.4.0`
-4.  **Release** runs about 15–25 minutes. The release appears when the first platform finishes, and the second adds its files.
+1. Bump the version in **`package.json`**, **`src-tauri/tauri.conf.json`** and **`src-tauri/Cargo.toml`**, then run `cargo check` in `src-tauri` so `Cargo.lock` follows.
+2. Commit, and wait for **Build** to be green on `main`.
+3. Tag and push: `git tag v1.4.0 && git push origin v1.4.0`
+4. **Release** runs about 15–25 minutes. The release appears when the first platform finishes, and the second adds its files.
 
 `tauri-apps/tauri-action` runs `npm run tauri build`, so keep the `"tauri": "tauri"` script in `package.json`.
 
@@ -22,9 +22,9 @@
 
 Installed copies (Windows, Linux AppImage) check `https://github.com/<repo>/releases/latest/download/latest.json` and only install files signed with the key whose public half is in `tauri.conf.json` → `plugins.updater.pubkey`.
 
-*   The private key lives in `%USERPROFILE%\.tauri\stemstage.key` on the maintainer's PC (never commit it) and in the repository secret **`TAURI_SIGNING_PRIVATE_KEY`**.
-*   Without the secret, the workflows still build (they pass `--config` with `{"bundle":{"createUpdaterArtifacts":false}}`), but that release has no update files.
-*   Lose the key and installed copies can't be updated. Back it up.
+- The private key lives in `%USERPROFILE%\.tauri\stemstage.key` on the maintainer's PC (never commit it) and in the repository secret **`TAURI_SIGNING_PRIVATE_KEY`**.
+- Without the secret, the workflows still build (they pass `--config` with `{"bundle":{"createUpdaterArtifacts":false}}`), but that release has no update files.
+- Lose the key and installed copies can't be updated. Back it up.
 
 Builds made by the workflow get `STEMSTAGE_UPDATE_REPO=${{ github.repository }}` baked in, so forks update from their own releases.
 

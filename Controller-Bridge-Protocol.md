@@ -2,8 +2,10 @@
 
 `server/controller_bridge.py` talks to DualSense / DualSense Edge controllers through [pydualsense](https://github.com/flok/pydualsense) (hidapi) and exposes them to the game over a local WebSocket. The game client is `src/input/dualsense.js`.
 
-    ws://127.0.0.1:8766           JSON messages
-    http://127.0.0.1:8766/health  {"ok": true, "controllers": [...]}
+```
+ws://127.0.0.1:8766           JSON messages
+http://127.0.0.1:8766/health  {"ok": true, "controllers": [...]}
+```
 
 Why the bridge also reads input: once a Bluetooth DualSense receives full output reports (needed for triggers and haptics), it switches to an extended input report that browsers' Gamepad API can't parse. So the game reads buttons from the bridge, and every bridged controller appears as a virtual standard gamepad (index 16+).
 
@@ -37,8 +39,8 @@ pydualsense's own report thread does `read input report → parse → write outp
 
 The bridge's `Pad` class replaces that loop:
 
-1.  **Input thread** (`sendReport`, the name pydualsense starts): non-blocking handle, `read(timeout=100ms)`, and each report is parsed the moment it arrives. It never waits on a write.
-2.  **Output thread** (`_write_loop`): its own HID handle. It sleeps until `kick()` is called (by `apply()`/`reset()`), builds the output report and writes it only if it differs from the last one, plus a keep-alive every 2 s. Changes made while a write is in flight go out together in the next report.
-3.  **Wake-up:** when a button, trigger or stick-half-way state changes, the input thread wakes the asyncio loop (`call_soon_threadsafe`), which sends a state message right away instead of on the next 16 ms tick.
+1. **Input thread** (`sendReport`, the name pydualsense starts): non-blocking handle, `read(timeout=100ms)`, and each report is parsed the moment it arrives. It never waits on a write.
+2. **Output thread** (`_write_loop`): its own HID handle. It sleeps until `kick()` is called (by `apply()`/`reset()`), builds the output report and writes it only if it differs from the last one, plus a keep-alive every 2 s. Changes made while a write is in flight go out together in the next report.
+3. **Wake-up:** when a button, trigger or stick-half-way state changes, the input thread wakes the asyncio loop (`call_soon_threadsafe`), which sends a state message right away instead of on the next 16 ms tick.
 
 Result on the same controller: 555 reports/s handled (was 157), median 0.5 ms and worst 13 ms behind the controller's own clock (was 34 / 124 ms). The benchmark reads the DualSense's sensor timestamp from the input report and compares it with arrival time.
